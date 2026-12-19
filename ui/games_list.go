@@ -420,6 +420,13 @@ func gameListFooter(chrome listChrome) []gaba.FooterHelpItem {
 		items = append(items, gaba.FooterHelpItem{ButtonName: name, HelpText: localize("button_bios", "BIOS")})
 	}
 
+	// Start downloads the games picked in multi-select, so its hint shows only
+	// there, once at least one game is picked.
+	items = append(items, gaba.FooterHelpItem{
+		ButtonName: gabaconst.Start, HelpText: localize("button_download", "Download"),
+		IsConfirmButton: true, MultiSelectOnly: true,
+	})
+
 	items = append(items, gaba.FooterHelpItem{
 		ButtonName: "Y", HelpText: localize("button_filters", "Filters"), Group: gaba.FooterGroupRight,
 	})
